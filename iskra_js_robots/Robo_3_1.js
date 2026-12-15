@@ -1,0 +1,13 @@
+var neck = require('@amperka/servo').connect(P8);
+neck.write(90);
+
+var led = require('@amperka/led').connect(P2);
+
+var button = require('@amperka/digital-line-sensor')
+  .connect(P9);
+
+function myCoolButtonHandler() {
+  led.blink(1);
+}
+
+button.on('white', myCoolButtonHandler);
